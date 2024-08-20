@@ -1,0 +1,234 @@
+/* Updated style.css */
+
+@font-face {
+    font-family: 'win95';
+    src: url('../fonts/W95FA.otf');
+}
+
+body {
+    margin: 0;
+    font-family: 'win95', Tahoma, sans-serif;
+    background-color: #008080; /* Teal background */
+    overflow: hidden;
+}
+
+.desktop {
+    position: relative; /* Ensure the desktop is the positioning context for icons */
+    width: 100%;
+    height: calc(100vh - 40px); /* Adjusted height to account for the taskbar */
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap; /* Allows wrapping of icons to new rows */
+    align-items: flex-start; /* Aligns items to the top */
+    padding: 20px; /* Optional: Add some padding around the icons */
+    box-sizing: border-box; /* Ensure padding is included in height */
+    gap: 10px; /* Space between rows and columns */
+}
+
+
+.desktop-icon {
+    position: absolute; /* Allow absolute positioning for dragging */
+    text-align: center;
+    color: white;
+    cursor: pointer;
+    font-family: 'win95', sans-serif;
+    width: 100px; /* Fixed width for icons */
+    box-sizing: border-box; /* Ensure padding and border are included in width */
+}
+
+
+.desktop-icon img {
+    width: 32px;
+    height: 32px;
+    display: block;
+    margin: 0 auto;
+}
+
+.desktop-icon span {
+    display: block;
+    margin-top: 5px;
+}
+
+.taskbar {
+    position: fixed; /* Changed from absolute to fixed */
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    background-color: #C0C0C0;
+    border-top: 2px solid #FFFFFF;
+    border-bottom: 2px solid #808080;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 10px;
+    box-sizing: border-box;
+    z-index: 1000; /* Ensure it appears above other elements */
+}
+
+.start-button {
+    background-color: #C0C0C0;
+    border: 2px solid #808080;
+    padding: 6px 12px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: inset 1px 1px #FFFFFF, inset -1px -1px #000000;
+    font-family: 'win95', sans-serif;
+}
+
+.start-button img {
+    width: 20px;
+    height: auto;
+    margin-right: 5px;
+}
+
+.start-menu {
+    position: fixed; /* Changed from absolute to fixed */
+    bottom: 40px; /* Adjusted to appear above the taskbar */
+    left: 10px;
+    width: 200px;
+    background-color: #C0C0C0;
+    border: 2px solid #000000;
+    display: none; /* Ensure it is hidden by default */
+    z-index: 1000;
+    /* Avoid flexbox layout */
+    overflow: hidden;
+}
+
+.start-menu-header {
+    background-color: #808080;
+    color: white;
+    font-weight: bold;
+    padding: 5px;
+    width: 20px; /* Adjusted width to fit the text */
+    height: 260px; /* Adjusted height to fit the vertical text */
+    writing-mode: vertical-lr; /* Rotate text to vertical */
+    transform: rotate(180deg); /* Flip the text */
+    font-size: 16px; /* Adjust font size if needed */
+    /* Align header to the top */
+    float: left;
+    margin-right: 10px; /* Space between the header and the menu items */
+}
+.start-menu-divider {
+    border: none;
+    border-top: 1px solid #000;
+    margin: 10px 0; /* Adjust margins as needed */
+    width: calc(100% - 40px); /* 200px (menu width) - 20px (header width) - 10px (right margin) */
+    box-sizing: border-box;
+    transform: translateX(-2%);
+    /* Ensure the divider is properly positioned within the menu */
+}
+
+.start-menu-content {
+    /* Ensure content fits beside the header */
+    margin-left: 30px; /* Adjust margin as needed to avoid overlap */
+}
+
+.bold {
+    color: #646464;
+    font-weight: 900;
+}
+
+.start-menu-items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.start-menu-items li {
+    padding: 5px 10px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.start-menu-items li.shutdown {
+    margin-top: auto; /* Push this item to the bottom */
+}
+
+.start-menu-items li:hover {
+    background-color: #08147c;
+    color: white;
+}
+
+.start-menu-items li img {
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+}
+
+
+.taskbar-clock {
+    font-weight: bold;
+    padding: 4px 8px;
+    background-color: #C0C0C0;
+    border: 2px solid #808080;
+    box-shadow: inset 1px 1px #FFFFFF, inset -1px -1px #000000;
+    border-radius: 2px;
+    font-family: 'win95', sans-serif;
+    cursor: pointer;
+}
+
+.window {
+    position: absolute; /* Allow absolute positioning for dragging */
+    top: 20%;
+    left: 20%;
+    width: 300px;
+    background-color: #C0C0C0;
+    border: 2px solid #808080;
+    box-shadow: 4px 4px #000000;
+    box-sizing: border-box;
+}
+
+.window-header {
+    background-color: #000080;
+    color: #FFFFFF;
+    padding: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #FFFFFF;
+    box-sizing: border-box;
+}
+
+.window-title {
+    font-weight: bold;
+}
+
+.window-controls {
+    display: flex;
+    
+}
+
+.window-btn {
+    background-color: #C0C0C0;
+    border: none;
+    padding: 2px 6px;
+    margin-left: 2px;
+    cursor: pointer;
+    box-sizing: border-box;
+    font-weight: bold;
+}
+
+.window-btn:hover {
+    background-color: #FFFFFF;
+}
+
+.window-body {
+    padding: 10px;
+    border-top: 2px solid #FFFFFF;
+    border-left: 2px solid #FFFFFF;
+    border-right: 2px solid #808080;
+    border-bottom: 2px solid #808080;
+    background-color: #FFFFFF;
+    box-sizing: border-box;
+}
+
+.window.maximized {
+    width: 100%;
+    height: calc(100vh - 40px);
+    top: 0;
+    left: 0;
+}

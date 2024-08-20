@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Windows 95 UI Portfolio</title>
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+    <div class="desktop">
+        <!-- Desktop Icons -->
+        <div class="desktop-icon" data-window-id="aboutme">
+            <img src="icons/mycomputer.ico" alt="My Computer">
+            <span>About Me</span>
+        </div>
+        <div class="desktop-icon" data-window-id="education">
+            <img src="icons/network-neighborhood.png" alt="Network Neighborhood">
+            <span>Education</span>
+        </div>
+        <div class="desktop-icon" data-window-id="awards">
+            <img src="icons/disk-drive.png" alt="Disk Drive">
+            <span>Awards</span>
+        </div>
+        <div class="desktop-icon" data-window-id="projects">
+            <img src="icons/control-panel.png" alt="Control Panel">
+            <span>Projects</span>
+        </div>
+        <div class="desktop-icon" data-window-id="experience">
+            <img src="icons/computer.png" alt="Experiences">
+            <span>Experiences</span>
+        </div>
+        
+
+        <!-- Taskbar -->
+        <div class="taskbar">
+            <div class="start-button">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6d/Windows_Logo_%281992-2001%29.svg" alt="Start">
+                Start
+            </div>
+            <div class="taskbar-clock" id="time"></div>
+        </div>
+
+        <!-- Start Menu -->
+        <div class="start-menu">
+            <div class="start-menu-header">
+                <span class="bold">Windows</span> <span style="font-weight: normal;"> 95</span>
+            </div>
+            <ul class="start-menu-items">
+                <li onclick="openWindow('education')"><img src="icons/mycomputer.ico" alt="About Me"> About Me</li>
+                <li onclick="openWindow('education')"><img src="icons/network-neighborhood.png" alt="Documents"> Education</li>
+                <li onclick="openWindow('awards')"><img src="icons/disk-drive.png" alt="Settings"> Awards</li>
+                <li onclick="openWindow('projects')"><img src="icons/control-panel.png" alt="Settings"> Projects</li>
+                <li onclick="openWindow('experience')"><img src="icons/computer.png" alt="Settings"> Experiences</li>
+                <br></br>
+                <br></br>
+                <hr class="start-menu-divider">
+                <li class="shutdown" onclick="shutdown()"><img src="icons/shutdown.ico" alt="Shut Down"> Shut Down...</li>
+            </ul>            
+        </div>
+
+        <!-- Windows -->
+        <div class="window" id="aboutme" style="display: none;">
+            <div class="window-header">
+                <span class="window-title">About Me</span>
+                <div class="window-controls">
+                    <button class="window-btn minimize">_</button>
+                    <button class="window-btn maximize">□</button>
+                    <button class="window-btn close" onclick="closeWindow('education')">X</button>
+                </div>
+            </div>
+            <div class="window-body">
+                <p>About Me</p>
+            </div>
+        </div>
+
+        <div class="window" id="education" style="display: none;">
+            <div class="window-header">
+                <span class="window-title">My Education</span>
+                <div class="window-controls">
+                    <button class="window-btn minimize">_</button>
+                    <button class="window-btn maximize">□</button>
+                    <button class="window-btn close" onclick="closeWindow('education')">X</button>
+                </div>
+            </div>
+            <div class="window-body">
+                <p>Bachelor of Science in Engineering, XYZ University</p>
+                <p>Master of Science in Engineering, ABC University</p>
+            </div>
+        </div>
+
+        <div class="window" id="awards" style="display: none;">
+            <div class="window-header">
+                <span class="window-title">Awards</span>
+                <div class="window-controls">
+                    <button class="window-btn minimize">_</button>
+                    <button class="window-btn maximize">□</button>
+                    <button class="window-btn close" onclick="closeWindow('awards')">X</button>
+                </div>
+            </div>
+            <div class="window-body">
+                <p>Best Engineering Project, 2022</p>
+                <p>Outstanding Student Award, 2021</p>
+            </div>
+        </div>
+
+        <div class="window" id="projects" style="display: none;">
+            <div class="window-header">
+                <span class="window-title">Projects</span>
+                <div class="window-controls">
+                    <button class="window-btn minimize">_</button>
+                    <button class="window-btn maximize">□</button>
+                    <button class="window-btn close" onclick="closeWindow('projects')">X</button>
+                </div>
+            </div>
+            <div class="window-body">
+                <p>Project A: Description</p>
+                <p>Project B: Description</p>
+            </div>
+        </div>
+
+        <div class="window" id="experience" style="display: none;">
+            <div class="window-header">
+                <span class="window-title">Experience</span>
+                <div class="window-controls">
+                    <button class="window-btn minimize">_</button>
+                    <button class="window-btn maximize">□</button>
+                    <button class="window-btn close" onclick="closeWindow('experience')">X</button>
+                </div>
+            </div>
+            <div class="window-body">
+                <p>Software Engineer, Company X</p>
+                <p>Intern, Company Y</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/home.js"></script>
+</body>
+</html>
