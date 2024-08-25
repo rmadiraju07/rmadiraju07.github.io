@@ -4,12 +4,17 @@
     font-family: 'win95';
     src: url('../fonts/W95FA.otf');
 }
+  
 
 body {
     margin: 0;
     font-family: 'win95', Tahoma, sans-serif;
     background-color: #008080; /* Teal background */
     overflow: hidden;
+    cursor: url("../img/cursor.cur"), auto
+}
+a, button, input[type="button"], input[type="submit"] {
+    cursor: url('../img/cursor.cur'), auto;
 }
 
 .desktop {
@@ -76,6 +81,11 @@ body {
     font-weight: bold;
     box-shadow: inset 1px 1px #FFFFFF, inset -1px -1px #000000;
     font-family: 'win95', sans-serif;
+}
+.start-button.pressed {
+    background-color: #A0A0A0; /* Slightly darker color for the pressed effect */
+    box-shadow: inset 1px 1px #000000, inset -1px -1px #FFFFFF;
+    transform: translateY(2px); /* Move the button down */
 }
 
 .start-button img {
@@ -159,16 +169,54 @@ body {
     margin-right: 10px;
 }
 
+.taskbar-items {
+    display: flex;
+    flex-grow: 1; /* Make items grow to fill the space */
+    align-items: left;
+    gap: 5px; /* Space between items */
+    transform: translateX(1%);
+}
+
+.taskbar-item {
+    background-color: #C0C0C0;
+    border: 2px solid #808080;
+    padding: 2px 10px;
+    margin: 0 2px;
+    cursor: pointer;
+    font-family: 'win95', sans-serif;
+    white-space: nowrap;
+}
+
+.taskbar-item.active {
+    background-color: #A0A0A0;
+    border-color: #000000;
+}
+
+.taskbar-item img {
+    vertical-align: middle;
+    margin-right: 5px;
+}
 
 .taskbar-clock {
     font-weight: bold;
     padding: 4px 8px;
-    background-color: #C0C0C0;
-    border: 2px solid #808080;
-    box-shadow: inset 1px 1px #FFFFFF, inset -1px -1px #000000;
+    background-color: #e0e0e0;
+    border: 1px solid #7f7f7f;
+    box-shadow: 1px 1px 0px #fff, -1px -1px 0px #000;
+    cursor: pointer;
     border-radius: 2px;
     font-family: 'win95', sans-serif;
     cursor: pointer;
+}
+.taskbar-clock img {
+    width: 20px; /* Adjust width as needed */
+    height: auto; /* Maintain aspect ratio */
+    vertical-align: middle; /* Align image with text */
+    margin-right: 5px; /* Space between image and text */
+    display: inline-block; /* Ensure image and text are on the same line */
+}
+.taskbar-clock:hover {
+    background-color: #d0d0d0;
 }
 
 .window {
@@ -191,6 +239,7 @@ body {
     align-items: center;
     border-bottom: 2px solid #FFFFFF;
     box-sizing: border-box;
+    cursor: pointer;
 }
 
 .window-title {

@@ -7,13 +7,29 @@
     <link rel="stylesheet" href="css/index.css">
 </head>
 <body>
+    <!-- Audio Element -->
+    <audio id="startup" src="sound/startup.mp3" preload="auto"></audio>
+
     <div class="bootup-screen">
         <div class="logo-container">
-            <img src="img/win95.png" alt="Windows 95 Logo" class="logo">
+            <img src="img/win95.png" alt="Windows 95 Logo" class="logo" id="win95Logo">
         </div>
         <div class="loading-text">
-            Starting Windows 95...
         </div>
+        <!-- Custom Notification -->
+        <div class="notification">
+            <div class="notification-header">
+                <span>Lorem ipsum</span>
+                <button>X</button>
+            </div>
+            <div class="notification-body">
+                <img src="icons/warning.ico" alt="Warning Icon">
+                <p>Warning, to begin, you must click on the Windows 95 logo</p>
+            </div>
+            <div class="notification-footer">
+                <button id="okButton">OK</button>
+            </div>
+        </div>        
     </div>
 
     <script src="js/index.js"></script>

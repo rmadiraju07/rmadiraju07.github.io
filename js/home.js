@@ -21,16 +21,44 @@ function getCurrentTime() {
     return timeString;
 }
 
-document.getElementById("time").innerHTML = getCurrentTime();
+document.getElementById("time").innerHTML = "<img src='icons/clock.ico' alt='clock'></img> " + getCurrentTime();
+
+function updateTaskbar() {
+    const taskbarItems = document.getElementById('taskbar-items');
+    taskbarItems.innerHTML = ''; // Clear existing items
+
+    document.querySelectorAll('.window').forEach(window => {
+        if (window.style.display === 'block') {
+            const taskbarItem = document.createElement('div');
+            taskbarItem.className = 'taskbar-item';
+            taskbarItem.textContent = window.querySelector('.window-title').textContent;
+            taskbarItem.addEventListener('click', () => {
+                // Show the clicked window and set it as active
+                document.querySelectorAll('.window').forEach(win => win.style.display = 'none');
+                window.style.display = 'block';
+                updateTaskbar();
+            });
+
+            if (window.style.display === 'block') {
+                taskbarItem.classList.add('active');
+            }
+
+            taskbarItems.appendChild(taskbarItem);
+        }
+    });
+}
+
 
 function openWindow(windowId) {
     const windowElement = document.getElementById(windowId);
     windowElement.style.display = 'block';
+    updateTaskbar();
 }
 
 function closeWindow(windowId) {
     const windowElement = document.getElementById(windowId);
     windowElement.style.display = 'none';
+    updateTaskbar();
 }
 
 function handleIconClick(event) {
@@ -53,7 +81,7 @@ function handleIconClick(event) {
 
 const minimizeButtons = document.querySelectorAll('.window-btn.minimize');
 const maximizeButtons = document.querySelectorAll('.window-btn.maximize');
-const closeButtons = document.querySelectorAll('.window-btn.close'); // Added this line to select close buttons
+const closeButtons = document.querySelectorAll('.window-btn.close');
 
 minimizeButtons.forEach(button => {
     button.addEventListener('click', (event) => {
@@ -164,22 +192,36 @@ document.querySelectorAll('.window').forEach(windowElement => {
     makeWindowDraggable(windowElement);
 });
 
-
 function toggleStartMenu() {
     const startMenu = document.querySelector('.start-menu');
+    const startButton = document.querySelector('.start-button');
     // Toggle the visibility of the start menu
     if (startMenu.style.display === 'block') {
         startMenu.style.display = 'none';
+        startButton.classList.remove('pressed'); // Remove pressed effect when closing the menu
     } else {
         startMenu.style.display = 'block';
+        startButton.classList.add('pressed'); // Add pressed effect when opening the menu
     }
 }
 
-// Add event listener for Start button
+// Add event listeners for Start button with pressed effect
 const startButton = document.querySelector('.start-button');
+startButton.addEventListener('mousedown', () => {
+    startButton.classList.add('pressed'); // Add pressed effect on mousedown
+});
+
+startButton.addEventListener('mouseup', () => {
+    // Do nothing on mouseup; the pressed effect is controlled by the toggleStartMenu function
+});
+
 startButton.addEventListener('click', toggleStartMenu);
 
 function shutdown() {
-    location.replace("https://www.google.com");
+    var shutdownSound = document.getElementById("shutdown");
+    shutdownSound.play();
+    shutdownSound.onended = () => {
+        location.replace("https://www.google.com");
+    }
 }
-  
+document.addEventListener('DOMContentLoaded', updateTaskbar);
