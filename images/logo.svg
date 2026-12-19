@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <!-- Background -->
+  <rect width="500" height="500" fill="#161614" />
+
+  <!-- Scaled [R] Logo -->
+  <g transform="translate(250, 250) scale(2) translate(-250, -247.5)">
+    <!-- Left Bracket -->
+    <path d="M 208 198 H 181 V 297 H 208 V 289 H 190 V 206 H 208 Z" fill="#EAE6DF" />
+
+    <!-- Letter R -->
+    <path fill-rule="evenodd" clip-rule="evenodd" fill="#EAE6DF" d="
+      M 227 212
+      H 254
+      C 268 212, 276 220, 276 232
+      C 276 242, 270 249, 259 251
+      L 278 282
+      H 267
+      L 249 252
+      H 236
+      V 282
+      H 227
+      Z
+      M 236 220
+      V 244
+      H 253
+      C 262 244, 267 239, 267 232
+      C 267 225, 262 220, 253 220
+      Z
+    " />
+
+    <!-- Right Bracket -->
+    <path d="M 292 198 H 319 V 297 H 292 V 289 H 310 V 206 H 292 Z" fill="#EAE6DF" />
+  </g>
+</svg>

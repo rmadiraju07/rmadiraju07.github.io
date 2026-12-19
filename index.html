@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap">
+<link rel="icon" href="images/logo.svg" type="image/svg+xml">
 <style>
 /* Layout concept: a tmux status line over three single-purpose screens.
    Home is one screen with a live character-grid sky and a short bio under it.
@@ -193,6 +194,51 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 }
 @media (prefers-reduced-motion: reduce) { .cur { animation: none; } * { scroll-behavior: auto !important; } }
 
+
+/* blog */
+.blog-wrap { max-width: 54rem; }
+.blog-head { display:flex; justify-content:space-between; align-items:flex-end; gap:2rem; margin-bottom:3.5rem; }
+.blog-kicker { color:var(--accent); font-size:11px; letter-spacing:.12em; text-transform:uppercase; margin:0 0 .7rem; }
+.blog-head h1 { font-size:clamp(1.5rem,3vw,2rem); line-height:1.25; letter-spacing:-.05em; }
+.blog-intro { max-width:34rem; color:var(--muted); margin:.7rem 0 0; font-size:12px; }
+.blog-count { color:var(--faint); font-size:11px; white-space:nowrap; }
+.blog-list { border-top:1px solid var(--line); }
+.blog-card { display:grid; grid-template-columns:7.5rem minmax(0,1fr); gap:1.5rem; padding:1.65rem 0; border-bottom:1px solid var(--line); }
+.blog-date { color:var(--muted); font-size:11px; padding-top:.25rem; }
+.blog-card h2 { font:500 16px/1.5 var(--mono); margin:0; }
+.blog-card h2 a { text-decoration:none; }
+.blog-card h2 a:hover { color:var(--accent); }
+.blog-card p { color:var(--muted); font-size:12px; margin:.55rem 0 0; max-width:42rem; }
+.blog-tags { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.85rem; }
+.blog-tag { color:var(--faint); font-size:10px; border:1px solid var(--line); padding:.12rem .45rem; }
+.blog-empty { border:1px dashed var(--line); padding:2rem; margin-top:1.5rem; }
+.blog-empty .prompt { color:var(--accent); font-size:11px; margin:0 0 .8rem; }
+.blog-empty h2 { font:500 14px/1.6 var(--mono); margin:0; }
+.blog-empty p { color:var(--muted); font-size:12px; margin:.5rem 0 0; }
+.blog-empty code { color:var(--fg); }
+.blog-back { display:inline-block; color:var(--muted); font-size:12px; margin-bottom:2.5rem; text-decoration:none; }
+.blog-back:hover { color:var(--fg); }
+.blog-article { max-width:43rem; }
+.blog-article h1 { font-size:clamp(1.5rem,3vw,2rem); line-height:1.35; letter-spacing:-.04em; margin:.5rem 0; }
+.blog-article .article-meta { color:var(--muted); font-size:11px; margin-bottom:2.5rem; }
+.blog-body { color:color-mix(in srgb,var(--fg) 88%,var(--bg)); font-size:13px; line-height:1.9; }
+.blog-body h2 { font:500 16px/1.5 var(--mono); margin:2.5rem 0 .75rem; }
+.blog-body h3 { font:500 14px/1.5 var(--mono); margin:2rem 0 .5rem; }
+.blog-body p { margin:0 0 1.2rem; }
+.blog-body a { color:var(--accent); text-underline-offset:3px; }
+.blog-body ul,.blog-body ol { padding-left:1.5rem; margin:0 0 1.4rem; }
+.blog-body li { padding-left:.25rem; margin:.35rem 0; }
+.blog-body blockquote { border-left:1px solid var(--accent); padding-left:1rem; margin:1.5rem 0; color:var(--muted); }
+.blog-body pre { overflow:auto; padding:1rem; border:1px solid var(--line); background:color-mix(in srgb,var(--fg) 4%,var(--bg)); font-size:11px; }
+.blog-body code { font-size:.9em; color:var(--accent); }
+.blog-body img { max-width:100%; height:auto; border:1px solid var(--line); }
+@media (max-width:640px) {
+ .blog-head { align-items:flex-start; flex-direction:column; gap:.5rem; margin-bottom:2.5rem; }
+ .blog-card { grid-template-columns:1fr; gap:.35rem; }
+ .blog-date { padding:0; }
+ .blog-empty { padding:1.25rem; }
+}
+
 /* Image preview sits above the link, keeping the text unobstructed. */
 .link-preview {
   position: fixed; z-index: 100; top: 0; left: 0;
@@ -241,6 +287,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   <a href="#home" data-view="home"><span class="n">0:</span>home<span class="star" aria-hidden="true">*</span></a>
   <a href="#projects" data-view="projects"><span class="n">1:</span>projects<span class="star" aria-hidden="true">*</span></a>
   <a href="#shelf" data-view="shelf"><span class="n">2:</span>shelf<span class="star" aria-hidden="true">*</span></a>
+  <a href="#blog" data-view="blog"><span class="n">3:</span>blog<span class="star" aria-hidden="true">*</span></a>
   <button class="theme" id="theme" type="button" aria-label="Toggle theme" data-shows="sun">
     <svg class="i-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
     <svg class="i-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -335,6 +382,18 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
     </div>
   </section>
 
+
+ <section class="view page" id="v-blog" aria-label="Blog" hidden>
+    <header>
+      <h1>Blog</h1>
+      <span class="blog-count" id="blog-count">loading entries…</span>
+    </header>
+
+    <div id="blog-content" aria-live="polite">
+      <p class="sub">loading posts…</p>
+    </div>
+  </section>
+
   <section class="view page" id="v-shelf" aria-label="Shelf" hidden>
     <h1>Shelf</h1>
     <p class="sub">what's on the bench now, and what's next</p>
@@ -392,7 +451,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 
 <div class="link-preview" id="link-preview" aria-hidden="true">
   <img id="link-preview-image" alt="">
-  <div class="preview-placeholder">Image preview unavailable</div>
+  <!-- <div class="preview-placeholder">Image preview unavailable</div> -->
 </div>
 
 <script>
@@ -864,12 +923,89 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
     })();
   }
 
+
+  /* Blog content is kept in /blogs; this page only renders the index and articles. */
+  var blogContent = document.getElementById("blog-content");
+  var blogCount = document.getElementById("blog-count");
+  var blogPosts = null;
+  var blogLoading = null;
+
+  function escapeHtml(value) {
+    return String(value == null ? "" : value).replace(/[&<>"']/g, function(c) {
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  function loadBlog() {
+    if (blogPosts) return Promise.resolve(blogPosts);
+    if (blogLoading) return blogLoading;
+    blogLoading = fetch("blogs/posts.json")
+      .then(function(response) {
+        if (!response.ok) throw new Error("Could not load blogs/posts.json");
+        return response.json();
+      })
+      .then(function(posts) {
+        blogPosts = Array.isArray(posts) ? posts : [];
+        return blogPosts;
+      })
+      .catch(function() {
+        blogContent.innerHTML = '<div class="blog-empty"><p class="prompt">[ blog index unavailable ]</p><h2>Couldn’t load the posts.</h2><p>Check that <code>blogs/posts.json</code> is present and valid JSON.</p></div>';
+        blogCount.textContent = "offline";
+        return [];
+      });
+    return blogLoading;
+  }
+
+  function renderBlogList(posts) {
+    blogCount.textContent = posts.length + (posts.length === 1 ? " entry" : " entries");
+    if (!posts.length) {
+      blogContent.innerHTML = '<div class="blog-empty"><p class="prompt">[ no entries yet ]</p><h2>Good things take time. Apparently, so do blog posts.</h2></div>';
+      return;
+    }
+    blogContent.innerHTML = '<div class="blog-list">' + posts.map(function(post) {
+      var tags = Array.isArray(post.tags) ? post.tags : [];
+      return '<article class="blog-card"><time class="blog-date">' + escapeHtml(post.date) + '</time><div><h2><a class="ink" href="#blog/' + encodeURIComponent(post.slug) + '">' + escapeHtml(post.title) + '</a></h2><p>' + escapeHtml(post.description || "") + '</p>' +
+        (tags.length ? '<div class="blog-tags">' + tags.map(function(tag) { return '<span class="blog-tag">' + escapeHtml(tag) + '</span>'; }).join("") + '</div>' : '') +
+        '</div></article>';
+    }).join("") + '</div>';
+  }
+
+  function renderBlogArticle(posts, slug) {
+    var post = posts.find(function(item) { return item.slug === slug; });
+    if (!post) {
+      blogContent.innerHTML = '<div class="blog-empty"><p class="prompt">[ 404 / note not found ]</p><h2>This entry doesn’t exist.</h2><p><a class="ink" href="#blog">Back to all posts</a></p></div>';
+      return;
+    }
+    blogCount.textContent = "reading / " + (post.date || "");
+    blogContent.innerHTML = '<a class="blog-back" href="#blog">← all entries</a><article class="blog-article"><p class="blog-kicker">' + escapeHtml((post.tags || []).join(" / ")) + '</p><h1>' + escapeHtml(post.title) + '</h1><p class="article-meta">' + escapeHtml(post.date || "") + (post.readingTime ? ' · ' + escapeHtml(post.readingTime) : '') + '</p><div class="blog-body" id="blog-article-body"><p class="sub">loading note…</p></div></article>';
+    fetch("blogs/posts/" + encodeURIComponent(post.file))
+      .then(function(response) { if (!response.ok) throw new Error("Post not found"); return response.text(); })
+      .then(function(markup) {
+        var body = document.getElementById("blog-article-body");
+        if (body) body.innerHTML = markup;
+      })
+      .catch(function() {
+        var body = document.getElementById("blog-article-body");
+        if (body) body.innerHTML = '<p class="sub">This post file could not be loaded. Check its <code>file</code> value in <code>blogs/posts.json</code>.</p>';
+      });
+  }
+
+  function renderBlog(hash) {
+    loadBlog().then(function(posts) {
+      if (location.hash !== hash) return;
+      var slug = hash.indexOf("#blog/") === 0 ? decodeURIComponent(hash.slice(6)) : "";
+      if (slug) renderBlogArticle(posts, slug);
+      else renderBlogList(posts);
+    });
+  }
+
   /* Routing: the hash is the view */
-  var VIEWS = ["home", "projects", "shelf"];
+  var VIEWS = ["home", "projects", "shelf", "blog"];
   var tabs = document.getElementById("tabs");
 
   function route() {
-    var h = location.hash.replace("#", "");
+    var rawHash = location.hash || "#home";
+    var h = rawHash.replace("#", "").split("/")[0];
     if (VIEWS.indexOf(h) < 0) h = "home";
     VIEWS.forEach(function(v) {
       document.getElementById("v-" + v).hidden = v !== h;
@@ -892,6 +1028,8 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
       layout();
       startLoop();
       type();
+    } else if (h === "blog") {
+      renderBlog(rawHash);
     }
   }
 
