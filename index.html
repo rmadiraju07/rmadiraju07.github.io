@@ -192,6 +192,46 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   .entry h3 { order: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .cur { animation: none; } * { scroll-behavior: auto !important; } }
+
+/* Image preview sits above the link, keeping the text unobstructed. */
+.link-preview {
+  position: fixed; z-index: 100; top: 0; left: 0;
+  /* width: min(280px, 38vw); aspect-ratio: 4 / 3; */
+  width: fit-content;
+  height: auto;
+  aspect-ratio: auto;
+  max-width: min(90vw, 600px);
+
+  aspect-ratio: 16 / 9;
+  pointer-events: none; overflow: hidden;
+  border: 1px solid var(--line); border-radius: 3px;
+  background: var(--bg); color: var(--muted);
+  opacity: 0;
+  transform: translate3d(var(--preview-x, 50vw), var(--preview-y, 0), 0) translate(-50%, -100%) scale(.97);
+  transition: opacity 180ms ease, scale 220ms cubic-bezier(.2,.8,.2,1);
+  will-change: transform, opacity;
+}
+.link-preview.is-visible { opacity: 1; scale: 1; }
+.link-preview img {
+  display: none;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 60vh;
+  object-fit: contain;
+}
+
+.link-preview.has-image img {
+  display: block;
+}
+.link-preview .preview-placeholder {
+  display: flex; width: 100%; height: 100%; align-items: center; justify-content: center;
+  padding: 1rem; text-align: center; font-size: 10px; letter-spacing: .08em;
+  text-transform: uppercase;
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--fg) 4%, var(--bg)) 0 10px, var(--bg) 10px 20px);
+}
+.link-preview.has-image .preview-placeholder { display: none; }
+@media (max-width: 700px), (hover: none), (prefers-reduced-motion: reduce) { .link-preview { display: none !important; } }
 </style>
 
 </head>
@@ -217,8 +257,8 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
         </div>
         <div class="bio">
           <h1 id="who">Rithvik Madiraju</h1>
-          <p>ECE student @ <a class="ink" href="https://www.washington.edu" target="_blank" rel="noopener noreferrer">University of Washington</a>, Seattle.</p>
-          <p>On the FPGA team @ UW Boring Club, building the <a class="ink" href="https://github.com/TBC-Projects/LiDAR-Maze" target="_blank" rel="noopener noreferrer">LiDAR-Maze</a> car.</p>
+          <p>ECE student @ <a class="ink" data-image-preview="images/uwcampus.jpg" href="https://www.washington.edu" target="_blank" rel="noopener noreferrer">University of Washington</a>, Seattle.</p>
+          <p>On the FPGA team @ UW Boring Club, building the <a href="https://github.com/TBC-Projects/LiDAR-Maze" target="_blank" rel="noopener noreferrer">LiDAR-Maze</a> car.</p>
           <p>On the Electrical team @ Washington Wave, building the Ballast Controls System.</p>
           <p></p>
           <p></p>
@@ -240,7 +280,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
         <h2 class="label">satellites</h2>
         <div class="entries">
           <article class="entry">
-            <h3><a class="ink" href="https://github.com/yagnapatel-git/AtmosDemo" target="_blank" rel="noopener noreferrer">Atmospheric Raytracing Simulator</a></h3>
+            <h3><a class="ink" data-image-preview="images/hsl.png" href="https://github.com/yagnapatel-git/AtmosDemo" target="_blank" rel="noopener noreferrer">Atmospheric Raytracing Simulator</a></h3>
             <div class="metric">2026</div>
             <p class="meta"><span class="m2">Husky Satellite Lab</span></p>
             <ul>
@@ -257,7 +297,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
         <h2 class="label">hardware</h2>
         <div class="entries">
           <article class="entry">
-            <h3><a class="ink" href="https://github.com/TBC-Projects/LiDAR-Maze" target="_blank" rel="noopener noreferrer">LiDAR-Maze car</a></h3>
+            <h3><a class="ink" data-image-preview="images/lidar-maze.png" href="https://github.com/TBC-Projects/LiDAR-Maze" target="_blank" rel="noopener noreferrer">LiDAR-Maze car</a></h3>
             <div class="metric">2026</div>
             <p class="meta"><span class="m2">UW Boring Club · FPGA team</span></p>
             <ul>
@@ -267,7 +307,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
             </ul>
           </article>
           <article class="entry">
-            <h3><a class="ink" href="https://www.cosmos-lab.org/wiki/public/summer/2024/bc" target="_blank" rel="noopener noreferrer">8-bit Breadboard Computer</a></h3>
+            <h3><a class="ink" data-image-preview="images/8bit.png" href="https://www.cosmos-lab.org/wiki/public/summer/2024/bc" target="_blank" rel="noopener noreferrer">8-bit Breadboard Computer</a></h3>
             <div class="metric">Summer 2024</div>
             <p class="meta"><span class="m2">WINLAB · Rutgers University</span></p>
             <ul>
@@ -282,7 +322,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
         <h2 class="label">software</h2>
         <div class="entries">
           <article class="entry">
-            <h3><a class="ink" href="https://joineocare.vercel.app/" target="_blank" rel="noopener noreferrer">NeoCare</a></h3>
+            <h3><a class="ink" data-image-preview="images/neocare.png" href="https://joineocare.vercel.app/" target="_blank" rel="noopener noreferrer">NeoCare</a></h3>
             <div class="metric">300+ families</div>
             <p class="meta"><span class="m2">Founder & Lead Developer</span></p>
             <ul>
@@ -350,6 +390,11 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   </section>
 </div>
 
+<div class="link-preview" id="link-preview" aria-hidden="true">
+  <img id="link-preview-image" alt="">
+  <div class="preview-placeholder">Image preview unavailable</div>
+</div>
+
 <script>
 (function () {
   /* Edit these. Empty links are hidden. */
@@ -381,6 +426,111 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
       box.appendChild(b);
     }
     if (!n) box.hidden = true;
+  })();
+
+  /* Smooth, eased cursor-following image preview. */
+  (function () {
+    if (reduce || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    var preview = document.getElementById("link-preview");
+    var image = document.getElementById("link-preview-image");
+    var active = null;
+    var targetX = window.innerWidth / 2;
+    var targetY = window.innerHeight / 2;
+    var currentX = targetX;
+    var currentY = targetY;
+    var frame = 0;
+
+    function getTarget() {
+      var w = preview.offsetWidth;
+      var h = preview.offsetHeight;
+      var x = Math.min(window.innerWidth - w / 2 - 12, Math.max(w / 2 + 12, targetX));
+      var y = Math.max(h + 12, targetY - 18);
+      return { x: x, y: y };
+    }
+
+    function animate() {
+      if (!active) {
+        frame = 0;
+        return;
+      }
+      var p = getTarget();
+      /* Exponential-style easing: smooth without a long trailing delay. */
+      currentX += (p.x - currentX) * 0.14;
+      currentY += (p.y - currentY) * 0.14;
+
+      if (Math.abs(p.x - currentX) < 0.15) currentX = p.x;
+      if (Math.abs(p.y - currentY) < 0.15) currentY = p.y;
+
+      preview.style.setProperty("--preview-x", currentX + "px");
+      preview.style.setProperty("--preview-y", currentY + "px");
+      frame = requestAnimationFrame(animate);
+    }
+
+    function startAnimation() {
+      if (!frame) frame = requestAnimationFrame(animate);
+    }
+
+    function show(link, e) {
+      var src = link.getAttribute("data-image-preview");
+      if (!src) return;
+      active = link;
+      if (e) {
+        targetX = currentX = e.clientX;
+        targetY = currentY = e.clientY;
+      }
+      preview.classList.remove("has-image");
+      image.onload = function () {
+        if (active === link) preview.classList.add("has-image");
+      };
+      image.onerror = function () {
+        if (active === link) hide(link);
+      };
+      image.src = src;
+      var p = getTarget();
+      currentX = p.x;
+      currentY = p.y;
+      preview.style.setProperty("--preview-x", currentX + "px");
+      preview.style.setProperty("--preview-y", currentY + "px");
+      preview.classList.add("is-visible");
+      startAnimation();
+    }
+
+    function hide(link) {
+      if (link && active !== link) return;
+      active = null;
+      preview.classList.remove("is-visible");
+      if (frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    }
+
+    document.addEventListener("pointerover", function (e) {
+      var link = e.target.closest && e.target.closest("a[data-image-preview]");
+      if (link && link !== active) show(link, e);
+    });
+
+    document.addEventListener("pointermove", function (e) {
+      targetX = e.clientX;
+      targetY = e.clientY;
+    }, { passive: true });
+
+    document.addEventListener("pointerout", function (e) {
+      var link = e.target.closest && e.target.closest("a[data-image-preview]");
+      if (link && !link.contains(e.relatedTarget)) hide(link);
+    });
+
+    window.addEventListener("scroll", function () {
+      if (active) hide();
+    }, true);
+    window.addEventListener("resize", function () {
+      if (active) {
+        var p = getTarget();
+        targetX = p.x;
+        targetY = p.y;
+      }
+    });
+    window.addEventListener("blur", function () { hide(); });
   })();
 
   /* theme */
